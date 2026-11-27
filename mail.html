@@ -2,9 +2,15 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Настройка почты sitecenters.ru на Beget</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
             line-height: 1.6;
@@ -13,11 +19,13 @@
             margin: 0 auto;
             padding: 20px;
             background-color: #f9f9f9;
+            overflow-wrap: break-word;
         }
         h1 {
             color: #2c3e50;
             border-bottom: 3px solid #3498db;
             padding-bottom: 10px;
+            font-size: clamp(1.4rem, 4vw, 2rem);
         }
         h2 {
             color: #2980b9;
@@ -25,24 +33,25 @@
             background-color: #e8f4fd;
             padding: 8px 12px;
             border-radius: 4px;
+            font-size: clamp(1.1rem, 3.5vw, 1.5rem);
         }
         h3 {
             color: #16a085;
             margin-top: 20px;
+            font-size: clamp(1rem, 3vw, 1.25rem);
+        }
+        .note, .warning {
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
         }
         .note {
             background-color: #fff3cd;
             border-left: 5px solid #ffc107;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 4px;
         }
         .warning {
             background-color: #f3eaeb;
             border-left: 5px solid #ed959d;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 4px;
         }
         .step {
             background-color: #fff;
@@ -51,18 +60,32 @@
             padding: 15px 20px;
             margin-bottom: 15px;
             box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 4px;
         }
         .step-number {
-            display: inline-block;
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             background-color: #3498db;
             color: #fff;
             font-weight: bold;
             width: 28px;
             height: 28px;
-            text-align: center;
-            line-height: 28px;
             border-radius: 50%;
             margin-right: 10px;
+        }
+        .step > *:not(.step-number) {
+            flex: 1 1 0;
+            min-width: 0;
+        }
+        .step ul, .step ol {
+            flex-basis: 100%;
+            margin-left: 38px;
+            padding-left: 0;
         }
         code {
             background-color: #eee;
@@ -70,16 +93,25 @@
             border-radius: 4px;
             font-family: "Courier New", monospace;
             font-size: 0.95em;
+            word-break: break-all;
+        }
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 15px 0;
         }
         .server-table {
             width: 100%;
+            min-width: 520px;
             border-collapse: collapse;
-            margin: 15px 0;
+            margin: 0;
         }
         .server-table th, .server-table td {
             border: 1px solid #ccc;
             padding: 10px;
             text-align: left;
+            vertical-align: top;
         }
         .server-table th {
             background-color: #3498db;
@@ -90,14 +122,19 @@
         }
         ul, ol {
             margin: 10px 0;
+            padding-left: 22px;
+        }
+        .webmail-link, .download-link {
+            padding: 10px 15px;
+            border-radius: 6px;
+            display: inline-block;
+            margin: 10px 0;
+            max-width: 100%;
+            overflow-wrap: anywhere;
         }
         .webmail-link {
             background-color: #d4edda;
-            padding: 10px 15px;
-            border-radius: 6px;
             border: 1px solid #c3e6cb;
-            display: inline-block;
-            margin: 10px 0;
         }
         .webmail-link a {
             color: #155724;
@@ -109,11 +146,7 @@
         }
         .download-link {
             background-color: #e3f2fd;
-            padding: 10px 15px;
-            border-radius: 6px;
             border: 1px solid #90caf9;
-            display: inline-block;
-            margin: 10px 0;
         }
         .download-link a {
             color: #0d47a1;
@@ -122,6 +155,33 @@
         }
         .download-link a:hover {
             text-decoration: underline;
+        }
+        hr {
+            border: none;
+            border-top: 1px solid #ddd;
+            margin: 25px 0;
+        }
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+            .step {
+                padding: 12px 14px;
+            }
+            .step-number {
+                margin-right: 8px;
+            }
+            .step ul, .step ol {
+                margin-left: 0;
+                padding-left: 18px;
+            }
+            .server-table th, .server-table td {
+                padding: 8px;
+                font-size: 0.9em;
+            }
+            .server-table {
+                min-width: 420px;
+            }
         }
     </style>
 </head>
@@ -148,7 +208,7 @@
 <h2>🌐 Вариант 1: Веб-версия (без настройки)</h2>
 <p>Откройте ссылку в браузере:</p>
 <div class="webmail-link">
-    🔗 <a href="https://web.beget.email" target="_blank">https://web.beget.email</a>
+    🔗 <a href="https://web.beget.email" target="_blank" rel="noopener">https://web.beget.email</a>
 </div>
 <p>Логин: ваш полный адрес (например, <code>name@sitecenters.ru</code>). Пароль: новый, который вы получили отдельно.</p>
 
@@ -173,11 +233,13 @@
 </div>
 <div class="step">
     <span class="step-number">4</span> Нажмите «Далее» и заполните серверы вручную:
-    <table class="server-table">
-        <tr><th>Тип</th><th>Имя хоста (сервер)</th><th>Имя пользователя</th><th>Пароль</th></tr>
-        <tr><td>Входящая (IMAP)</td><td><code>imap.beget.com</code></td><td>ваш e-mail (например name@sitecenters.ru)</td><td>пароль от почты (отправлен в Max)</td></tr>
-        <tr><td>Исходящая (SMTP)</td><td><code>smtp.beget.com</code></td><td>ваш e-mail (например name@sitecenters.ru)</td><td>пароль от почты (отправлен в Max)</td></tr>
-    </table>
+    <div class="table-wrap">
+        <table class="server-table">
+            <tr><th>Тип</th><th>Имя хоста (сервер)</th><th>Имя пользователя</th><th>Пароль</th></tr>
+            <tr><td>Входящая (IMAP)</td><td><code>imap.beget.com</code></td><td>ваш e-mail (например name@sitecenters.ru)</td><td>пароль от почты (отправлен в Max)</td></tr>
+            <tr><td>Исходящая (SMTP)</td><td><code>smtp.beget.com</code></td><td>ваш e-mail (например name@sitecenters.ru)</td><td>пароль от почты (отправлен в Max)</td></tr>
+        </table>
+    </div>
 </div>
 <div class="step">
     <span class="step-number">5</span> Нажмите «Сохранить». Готово.
@@ -193,7 +255,7 @@
 
 <p>Скачайте Thunderbird для Android из Google Play или с официального сайта:</p>
 <div class="download-link">
-    🔗 <a href="https://www.thunderbird.net/ru/mobile/" target="_blank">https://www.thunderbird.net/ru/mobile/</a>
+    🔗 <a href="https://www.thunderbird.net/ru/mobile/" target="_blank" rel="noopener">https://www.thunderbird.net/ru/mobile/</a>
 </div>
 
 <div class="step">
@@ -238,7 +300,7 @@
 
 <p>Thunderbird — бесплатная программа для почты. Скачать можно с официального сайта:</p>
 <div class="download-link">
-    🔗 <a href="https://www.thunderbird.net/ru/" target="_blank">https://www.thunderbird.net/ru/</a>
+    🔗 <a href="https://www.thunderbird.net/ru/" target="_blank" rel="noopener">https://www.thunderbird.net/ru/</a>
 </div>
 <p>На сайте нажмите кнопку «Скачать» и установите программу.</p>
 
@@ -258,15 +320,17 @@
 </div>
 <div class="step">
     <span class="step-number">3</span> Thunderbird попытается найти настройки сам. Если не получится — выберите <strong>«Настроить вручную»</strong> и укажите:
-    <table class="server-table">
-        <tr><th>Параметр</th><th>Значение</th></tr>
-        <tr><td>Входящая (IMAP)</td><td><code>imap.beget.com</code></td></tr>
-        <tr><td>Порт IMAP</td><td><code>993</code> (SSL/TLS)</td></tr>
-        <tr><td>Исходящая (SMTP)</td><td><code>smtp.beget.com</code></td></tr>
-        <tr><td>Порт SMTP</td><td><code>465</code> (SSL/TLS)</td></tr>
-        <tr><td>Имя пользователя</td><td>ваш e-mail (например name@sitecenters.ru)</td></tr>
-        <tr><td>Пароль</td><td>пароль от почты (отправлен в Max)</td></tr>
-    </table>
+    <div class="table-wrap">
+        <table class="server-table">
+            <tr><th>Параметр</th><th>Значение</th></tr>
+            <tr><td>Входящая (IMAP)</td><td><code>imap.beget.com</code></td></tr>
+            <tr><td>Порт IMAP</td><td><code>993</code> (SSL/TLS)</td></tr>
+            <tr><td>Исходящая (SMTP)</td><td><code>smtp.beget.com</code></td></tr>
+            <tr><td>Порт SMTP</td><td><code>465</code> (SSL/TLS)</td></tr>
+            <tr><td>Имя пользователя</td><td>ваш e-mail (например name@sitecenters.ru)</td></tr>
+            <tr><td>Пароль</td><td>пароль от почты (отправлен в Max)</td></tr>
+        </table>
+    </div>
 </div>
 <div class="step">
     <span class="step-number">4</span> Нажмите «Готово» (или «Проверить» → «Готово»).
@@ -282,7 +346,7 @@
 <ul>
     <li><strong>Пароль не подходит</strong> — убедитесь, что используете пароль от почты, отправленный в Max. Проверьте раскладку клавиатуры (пароль на английском).</li>
     <li><strong>Ошибка подключения к серверу</strong> — проверьте, что порты указаны верно: IMAP — <code>993</code>, SMTP — <code>465</code>, и включён SSL/TLS.</li>
-    <li><strong>Хотите проверить, работает ли почта</strong> — зайдите через веб-версию <a href="https://web.beget.email" target="_blank">web.beget.email</a>. Если там всё открывается, значит проблема в настройках устройства.</li>
+    <li><strong>Хотите проверить, работает ли почта</strong> — зайдите через веб-версию <a href="https://web.beget.email" target="_blank" rel="noopener">web.beget.email</a>. Если там всё открывается, значит проблема в настройках устройства.</li>
 </ul>
 
 <p style="text-align: center; color: #777; margin-top: 40px; font-size: 0.9em;">Инструкция для пользователей почты sitecenters.ru</p>
