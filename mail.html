@@ -89,7 +89,10 @@
             border-radius: 4px;
             font-family: "Courier New", monospace;
             font-size: 0.95em;
-            word-break: break-all;
+            white-space: nowrap;
+        }
+        .nowrap {
+            white-space: nowrap;
         }
         .table-wrap {
             width: 100%;
@@ -112,9 +115,18 @@
         .server-table th {
             background-color: #3498db;
             color: #fff;
+            white-space: nowrap;
         }
         .server-table tr:nth-child(even) {
             background-color: #f2f2f2;
+        }
+        /* Первый столбец (Тип/Параметр) не переносим */
+        .server-table td:first-child {
+            white-space: nowrap;
+        }
+        /* Ячейки с code внутри таблицы тоже не переносим */
+        .server-table td code {
+            white-space: nowrap;
         }
         ul, ol {
             margin: 10px 0;
@@ -232,8 +244,8 @@
     <span class="step-number">3</span> Заполните поля:
     <ul>
         <li><strong>Имя:</strong> Ваше имя (будет видно получателям)</li>
-        <li><strong>E-mail:</strong> ваш полный адрес (например, name@sitecenters.ru)</li>
-        <li><strong>Пароль:</strong> пароль от почты (отправлен в Max)</li>
+        <li><strong>E-mail:</strong> ваш полный адрес (например, <code>name@sitecenters.ru</code>)</li>
+        <li><strong>Пароль:</strong> пароль от почты (<span class="nowrap">отправлен</span> в Max)</li>
         <li><strong>Описание:</strong> любое (например, «Почта»)</li>
     </ul>
 </div>
@@ -242,8 +254,8 @@
     <div class="table-wrap">
         <table class="server-table">
             <tr><th>Тип</th><th>Имя хоста (сервер)</th><th>Имя пользователя</th><th>Пароль</th></tr>
-            <tr><td>Входящая (IMAP)</td><td><code>imap.beget.com</code></td><td>ваш e-mail (например name@sitecenters.ru)</td><td>пароль от почты (отправлен в Max)</td></tr>
-            <tr><td>Исходящая (SMTP)</td><td><code>smtp.beget.com</code></td><td>ваш e-mail (например name@sitecenters.ru)</td><td>пароль от почты (отправлен в Max)</td></tr>
+            <tr><td><span class="nowrap">Входящая</span> (IMAP)</td><td><code>imap.beget.com</code></td><td>ваш e-mail (например <code>name@sitecenters.ru</code>)</td><td>пароль от почты (<span class="nowrap">отправлен</span> в Max)</td></tr>
+            <tr><td><span class="nowrap">Исходящая</span> (SMTP)</td><td><code>smtp.beget.com</code></td><td>ваш e-mail (например <code>name@sitecenters.ru</code>)</td><td>пароль от почты (<span class="nowrap">отправлен</span> в Max)</td></tr>
         </table>
     </div>
 </div>
@@ -268,13 +280,13 @@
     <span class="step-number">1</span> Откройте Thunderbird. При первом запуске нажмите <strong>«Добавить учетную запись»</strong> (или значок меню → «Настройки» → «Добавить учетную запись»).
 </div>
 <div class="step">
-    <span class="step-number">2</span> Введите ваш e-mail (например name@sitecenters.ru) и нажмите «Далее».
+    <span class="step-number">2</span> Введите ваш e-mail (например <code>name@sitecenters.ru</code>) и нажмите «Далее».
 </div>
 <div class="step">
     <span class="step-number">3</span> Выберите тип <strong>IMAP</strong>.
 </div>
 <div class="step">
-    <span class="step-number">4</span> Введите пароль от почты (отправлен в Max).
+    <span class="step-number">4</span> Введите пароль от почты (<span class="nowrap">отправлен</span> в Max).
 </div>
 <div class="step">
     <span class="step-number">5</span> В настройках сервера входящей почты укажите:
@@ -320,7 +332,7 @@
     <ul>
         <li><strong>Ваше имя:</strong> ваше имя</li>
         <li><strong>Адрес эл. почты:</strong> ваш полный адрес</li>
-        <li><strong>Пароль:</strong> пароль от почты (отправлен в Max)</li>
+        <li><strong>Пароль:</strong> пароль от почты (<span class="nowrap">отправлен</span> в Max)</li>
     </ul>
     Нажмите «Продолжить».
 </div>
@@ -329,12 +341,12 @@
     <div class="table-wrap">
         <table class="server-table">
             <tr><th>Параметр</th><th>Значение</th></tr>
-            <tr><td>Входящая (IMAP)</td><td><code>imap.beget.com</code></td></tr>
+            <tr><td><span class="nowrap">Входящая</span> (IMAP)</td><td><code>imap.beget.com</code></td></tr>
             <tr><td>Порт IMAP</td><td><code>993</code> (SSL/TLS)</td></tr>
-            <tr><td>Исходящая (SMTP)</td><td><code>smtp.beget.com</code></td></tr>
+            <tr><td><span class="nowrap">Исходящая</span> (SMTP)</td><td><code>smtp.beget.com</code></td></tr>
             <tr><td>Порт SMTP</td><td><code>465</code> (SSL/TLS)</td></tr>
-            <tr><td>Имя пользователя</td><td>ваш e-mail (например name@sitecenters.ru)</td></tr>
-            <tr><td>Пароль</td><td>пароль от почты (отправлен в Max)</td></tr>
+            <tr><td>Имя пользователя</td><td>ваш e-mail (например <code>name@sitecenters.ru</code>)</td></tr>
+            <tr><td>Пароль</td><td>пароль от почты (<span class="nowrap">отправлен</span> в Max)</td></tr>
         </table>
     </div>
 </div>
@@ -350,7 +362,7 @@
 
 <h2>❓ Если что-то не работает</h2>
 <ul>
-    <li><strong>Пароль не подходит</strong> — убедитесь, что используете пароль от почты, отправленный в Max. Проверьте раскладку клавиатуры (пароль на английском).</li>
+    <li><strong>Пароль не подходит</strong> — убедитесь, что используете пароль от почты, <span class="nowrap">отправленный</span> в Max. Проверьте раскладку клавиатуры (пароль на английском).</li>
     <li><strong>Ошибка подключения к серверу</strong> — проверьте, что порты указаны верно: IMAP — <code>993</code>, SMTP — <code>465</code>, и включён SSL/TLS.</li>
     <li><strong>Хотите проверить, работает ли почта</strong> — зайдите через веб-версию <a href="https://web.beget.email" target="_blank" rel="noopener">web.beget.email</a>. Если там всё открывается, значит проблема в настройках устройства.</li>
 </ul>
