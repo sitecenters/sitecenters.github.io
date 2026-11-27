@@ -57,16 +57,12 @@
             background-color: #fff;
             border: 1px solid #ddd;
             border-radius: 8px;
-            padding: 15px 20px;
+            padding: 15px 18px;
             margin-bottom: 15px;
             box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-            display: flex;
-            flex-wrap: wrap;
-            align-items: flex-start;
-            gap: 4px;
+            overflow: hidden;
         }
         .step-number {
-            flex: 0 0 auto;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -77,15 +73,15 @@
             height: 28px;
             border-radius: 50%;
             margin-right: 10px;
-        }
-        .step > *:not(.step-number) {
-            flex: 1 1 0;
-            min-width: 0;
+            vertical-align: middle;
+            flex: 0 0 auto;
         }
         .step ul, .step ol {
-            flex-basis: 100%;
-            margin-left: 38px;
-            padding-left: 0;
+            margin: 8px 0 0 38px;
+            padding-left: 18px;
+        }
+        .step ul li, .step ol li {
+            margin-bottom: 4px;
         }
         code {
             background-color: #eee;
@@ -167,13 +163,23 @@
             }
             .step {
                 padding: 12px 14px;
+                display: block;
+                overflow-wrap: break-word;
+                word-break: normal;
+                hyphens: auto;
             }
             .step-number {
-                margin-right: 8px;
+                float: left;
+                margin: 2px 8px 0 0;
+            }
+            .step > *:not(.step-number) {
+                flex: none;
+                min-width: 0;
             }
             .step ul, .step ol {
-                margin-left: 0;
-                padding-left: 18px;
+                margin: 8px 0 0 0;
+                padding-left: 20px;
+                clear: both;
             }
             .server-table th, .server-table td {
                 padding: 8px;
