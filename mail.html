@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настройка почты sitecenters.ru на Beget</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #2980b9;
+            margin-top: 30px;
+            background-color: #e8f4fd;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+        h3 {
+            color: #16a085;
+            margin-top: 20px;
+        }
+        .note {
+            background-color: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .warning {
+            background-color: #f8d7da;
+            border-left: 5px solid #dc3545;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .step {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .step-number {
+            display: inline-block;
+            background-color: #3498db;
+            color: #fff;
+            font-weight: bold;
+            width: 28px;
+            height: 28px;
+            text-align: center;
+            line-height: 28px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        code {
+            background-color: #eee;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: "Courier New", monospace;
+            font-size: 0.95em;
+        }
+        .server-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .server-table th, .server-table td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+        .server-table th {
+            background-color: #3498db;
+            color: #fff;
+        }
+        .server-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        ul, ol {
+            margin: 10px 0;
+        }
+        .webmail-link {
+            background-color: #d4edda;
+            padding: 10px 15px;
+            border-radius: 6px;
+            border: 1px solid #c3e6cb;
+            display: inline-block;
+            margin: 10px 0;
+        }
+        .webmail-link a {
+            color: #155724;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .webmail-link a:hover {
+            text-decoration: underline;
+        }
+        .download-link {
+            background-color: #e3f2fd;
+            padding: 10px 15px;
+            border-radius: 6px;
+            border: 1px solid #90caf9;
+            display: inline-block;
+            margin: 10px 0;
+        }
+        .download-link a {
+            color: #0d47a1;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .download-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📧 Настройка почты sitecenters.ru</h1>
+
+<p>Почта переехала с <strong>mail</strong> на новый хостинг <strong>Beget</strong>. Все письма сохранены. Пароли вы получите отдельным сообщением — они изменились.</p>
+
+<div class="warning">
+    <strong>⚠️ Важно:</strong> Если на телефоне установлено приложение <strong>Mail.ru</strong> — его лучше удалить. Оно настроено на старый сервер и не будет работать с новой почтой. Вместо него используйте приложение, описанное ниже.
+</div>
+
+<h2>📌 Способы работы с почтой</h2>
+<p>У вас есть три варианта:</p>
+<ol>
+    <li><strong>Веб-версия</strong> — открывается в браузере, настраивать ничего не нужно.</li>
+    <li><strong>Приложение на телефоне</strong> — Thunderbird для Android или Apple Mail для iPhone/iPad.</li>
+    <li><strong>Программа на компьютере</strong> — Mozilla Thunderbird (бесплатная, надёжная).</li>
+</ol>
+
+<hr>
+
+<h2>🌐 Вариант 1: Веб-версия (без настройки)</h2>
+<p>Откройте ссылку в браузере:</p>
+<div class="webmail-link">
+    🔗 <a href="https://web.beget.email" target="_blank">https://web.beget.email</a>
+</div>
+<p>Логин: ваш полный адрес (например, <code>name@sitecenters.ru</code>). Пароль: новый, который вы получили отдельно.</p>
+
+<hr>
+
+<h2>📱 Вариант 2: Почта на iPhone / iPad (Apple Mail)</h2>
+
+<div class="step">
+    <span class="step-number">1</span> Зайдите в <strong>Настройки</strong> → <strong>Почта</strong> → <strong>Учетные записи</strong> → <strong>Добавить учетную запись</strong>.
+</div>
+<div class="step">
+    <span class="step-number">2</span> Выберите <strong>«Другое»</strong> → <strong>«Учетная запись почты»</strong>.
+</div>
+<div class="step">
+    <span class="step-number">3</span> Заполните поля:
+    <ul>
+        <li><strong>Имя:</strong> Ваше имя (будет видно получателям)</li>
+        <li><strong>E-mail:</strong> ваш полный адрес (например, name@sitecenters.ru)</li>
+        <li><strong>Пароль:</strong> пароль от почты (отправлен в Max)</li>
+        <li><strong>Описание:</strong> любое (например, «Почта»)</li>
+    </ul>
+</div>
+<div class="step">
+    <span class="step-number">4</span> Нажмите «Далее» и заполните серверы вручную:
+    <table class="server-table">
+        <tr><th>Тип</th><th>Имя хоста (сервер)</th><th>Имя пользователя</th><th>Пароль</th></tr>
+        <tr><td>Входящая (IMAP)</td><td><code>imap.beget.com</code></td><td>ваш e-mail (например name@sitecenters.ru)</td><td>пароль от почты (отправлен в Max)</td></tr>
+        <tr><td>Исходящая (SMTP)</td><td><code>smtp.beget.com</code></td><td>ваш e-mail (например name@sitecenters.ru)</td><td>пароль от почты (отправлен в Max)</td></tr>
+    </table>
+</div>
+<div class="step">
+    <span class="step-number">5</span> Нажмите «Сохранить». Готово.
+</div>
+
+<div class="note">
+    <strong>💡 Совет:</strong> Если iPhone предложит автоматическую настройку и она не сработает — просто выберите «Настроить вручную» и введите данные из таблицы выше.
+</div>
+
+<hr>
+
+<h2>📱 Вариант 3: Почта на Android (Thunderbird)</h2>
+
+<p>Скачайте Thunderbird для Android из Google Play или с официального сайта:</p>
+<div class="download-link">
+    🔗 <a href="https://www.thunderbird.net/ru/mobile/" target="_blank">https://www.thunderbird.net/ru/mobile/</a>
+</div>
+
+<div class="step">
+    <span class="step-number">1</span> Откройте Thunderbird. При первом запуске нажмите <strong>«Добавить учетную запись»</strong> (или значок меню → «Настройки» → «Добавить учетную запись»).
+</div>
+<div class="step">
+    <span class="step-number">2</span> Введите ваш e-mail (например name@sitecenters.ru) и нажмите «Далее».
+</div>
+<div class="step">
+    <span class="step-number">3</span> Выберите тип <strong>IMAP</strong>.
+</div>
+<div class="step">
+    <span class="step-number">4</span> Введите пароль от почты (отправлен в Max).
+</div>
+<div class="step">
+    <span class="step-number">5</span> В настройках сервера входящей почты укажите:
+    <ul>
+        <li><strong>Сервер IMAP:</strong> <code>imap.beget.com</code></li>
+        <li><strong>Порт:</strong> <code>993</code></li>
+        <li><strong>Тип безопасности:</strong> <code>SSL/TLS</code></li>
+    </ul>
+</div>
+<div class="step">
+    <span class="step-number">6</span> В настройках сервера исходящей почты (SMTP) укажите:
+    <ul>
+        <li><strong>Сервер SMTP:</strong> <code>smtp.beget.com</code></li>
+        <li><strong>Порт:</strong> <code>465</code></li>
+        <li><strong>Тип безопасности:</strong> <code>SSL/TLS</code></li>
+    </ul>
+</div>
+<div class="step">
+    <span class="step-number">7</span> Нажмите «Далее» и сохраните настройки. Готово.
+</div>
+
+<div class="note">
+    <strong>💡 Совет:</strong> Если Thunderbird предложит автоматическую настройку и она не сработает — выберите «Настроить вручную» и введите данные из шагов 5 и 6.
+</div>
+
+<hr>
+
+<h2>💻 Вариант 4: Mozilla Thunderbird на компьютере</h2>
+
+<p>Thunderbird — бесплатная программа для почты. Скачать можно с официального сайта:</p>
+<div class="download-link">
+    🔗 <a href="https://www.thunderbird.net/ru/" target="_blank">https://www.thunderbird.net/ru/</a>
+</div>
+<p>На сайте нажмите кнопку «Скачать» и установите программу.</p>
+
+<h3>Настройка Thunderbird</h3>
+
+<div class="step">
+    <span class="step-number">1</span> Откройте Thunderbird. При первом запуске появится окно настройки. Если нет — нажмите меню (три полоски) → <strong>«Создать»</strong> → <strong>«Настроить мою учетную запись почты»</strong>.
+</div>
+<div class="step">
+    <span class="step-number">2</span> Введите:
+    <ul>
+        <li><strong>Ваше имя:</strong> ваше имя</li>
+        <li><strong>Адрес эл. почты:</strong> ваш полный адрес</li>
+        <li><strong>Пароль:</strong> пароль от почты (отправлен в Max)</li>
+    </ul>
+    Нажмите «Продолжить».
+</div>
+<div class="step">
+    <span class="step-number">3</span> Thunderbird попытается найти настройки сам. Если не получится — выберите <strong>«Настроить вручную»</strong> и укажите:
+    <table class="server-table">
+        <tr><th>Параметр</th><th>Значение</th></tr>
+        <tr><td>Входящая (IMAP)</td><td><code>imap.beget.com</code></td></tr>
+        <tr><td>Порт IMAP</td><td><code>993</code> (SSL/TLS)</td></tr>
+        <tr><td>Исходящая (SMTP)</td><td><code>smtp.beget.com</code></td></tr>
+        <tr><td>Порт SMTP</td><td><code>465</code> (SSL/TLS)</td></tr>
+        <tr><td>Имя пользователя</td><td>ваш e-mail (например name@sitecenters.ru)</td></tr>
+        <tr><td>Пароль</td><td>пароль от почты (отправлен в Max)</td></tr>
+    </table>
+</div>
+<div class="step">
+    <span class="step-number">4</span> Нажмите «Готово» (или «Проверить» → «Готово»).
+</div>
+
+<div class="note">
+    <strong>💡 Если Thunderbird спрашивает про «пароль приложения» или OAuth</strong> — выберите вариант с <strong>обычным паролем</strong> (Basic Authentication).
+</div>
+
+<hr>
+
+<h2>❓ Если что-то не работает</h2>
+<ul>
+    <li><strong>Пароль не подходит</strong> — убедитесь, что используете пароль от почты, отправленный в Max. Проверьте раскладку клавиатуры (пароль на английском).</li>
+    <li><strong>Ошибка подключения к серверу</strong> — проверьте, что порты указаны верно: IMAP — <code>993</code>, SMTP — <code>465</code>, и включён SSL/TLS.</li>
+    <li><strong>Хотите проверить, работает ли почта</strong> — зайдите через веб-версию <a href="https://web.beget.email" target="_blank">web.beget.email</a>. Если там всё открывается, значит проблема в настройках устройства.</li>
+</ul>
+
+<p style="text-align: center; color: #777; margin-top: 40px; font-size: 0.9em;">Инструкция для пользователей почты sitecenters.ru</p>
+
+</body>
+</html>
